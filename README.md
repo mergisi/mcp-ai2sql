@@ -1,13 +1,20 @@
 # MCP-AI2SQL
 
-A Python project that provides tools for generating SQL queries through a FastMCP server interface in Cursor IDE.
+> **Looking for AI2SQL inside Claude or ChatGPT?** Use the hosted AI2SQL connector instead of this repository:
+> **[Connect Claude or ChatGPT to your database](https://ai2sql.io/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_quickstart&utm_content=readme)**.
+> It reads your real schema and runs read-only queries on PostgreSQL, MySQL and SQL Server.
+> You need an AI2SQL account (free to start) and, for your own data, a database AI2SQL can reach with a read-only user.
+> To try it without a database, ask Claude or ChatGPT with the connector on: *"Using AI2SQL's demo shop, who is our top customer by paid revenue? Leave out cancelled and refunded orders."*
 
-## Features
+## What this repository is
 
-- **SQL Query Generation**: Generate SQL queries based on natural language requests
-- **FastMCP Server**: Runs as a server that can be queried for these tools
-- **Cursor Integration**: Works seamlessly with Cursor IDE through MCP configuration
-- **Claude Integration**: Compatible with Claude AI assistant for natural language SQL query generation
+This repository is a small **local example** from April 2025: a FastMCP server for Cursor IDE whose single tool, `generate_sql`, builds SQL from fixed templates (keywords such as "find", "create table", "insert"). It does not use AI, does not connect to a database and does not call AI2SQL. It is kept as a starting point for people learning MCP; it is not the AI2SQL product and does not have its features.
+
+## Features (local example)
+
+- **Template SQL**: Builds simple SELECT, CREATE TABLE, INSERT, UPDATE, DELETE and DROP TABLE statements from keywords in the request
+- **FastMCP Server**: Runs locally over stdio
+- **Cursor Integration**: Configured through `~/.cursor/mcp.json` (see below)
 
 ## Prerequisites
 
@@ -47,7 +54,7 @@ uv add "mcp[cli]" dotenv
 
 1. Clone this repository
 ```bash
-git clone https://github.com/yourusername/mcp-ai2sql.git
+git clone https://github.com/mergisi/mcp-ai2sql.git
 cd mcp-ai2sql
 ```
 
@@ -92,20 +99,9 @@ To use MCP-AI2SQL with Cursor IDE, configure the MCP server in `~/.cursor/mcp.js
 
 Replace the paths with your actual Python/UV path and project directory.
 
-### Claude App Integration
+### Claude and ChatGPT
 
-MCP-AI2SQL can be used with Claude AI assistant for more intuitive SQL query generation:
-
-1. Make sure your MCP server is running
-2. In Claude's interface, you can request SQL queries in natural language
-3. Claude will utilize the MCP-AI2SQL tool to generate accurate SQL based on your descriptions
-
-Example prompt for Claude:
-```
-Use the AI2SQL tool to create a query that finds all customers who placed orders in the last month.
-```
-
-Claude will process this request and generate the appropriate SQL using the MCP-AI2SQL backend.
+This local server is meant for Cursor. To use AI2SQL in Claude or ChatGPT, add the hosted connector from the [setup page](https://ai2sql.io/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_quickstart&utm_content=readme_claude) instead.
 
 ### Available Tools
 
